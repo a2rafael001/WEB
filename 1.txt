@@ -1,0 +1,47 @@
+document.addEventListener("DOMContentLoaded", function() {
+  // Функция для отображения времени и даты в реальном времени
+  Number.prototype.pad = function(n) {
+    for (var r = this.toString(); r.length < n; r = 0 + r);
+    return r;
+  };
+
+  function updateClock() {
+    var now = new Date();
+    var milli = now.getMilliseconds(),
+      sec = now.getSeconds(),
+      min = now.getMinutes(),
+      hou = now.getHours(),
+      mo = now.getMonth(),
+      dy = now.getDate(),
+      yr = now.getFullYear();
+    var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var tags = ["mon", "d", "y", "h", "m", "s", "mi"],
+      corr = [months[mo], dy, yr, hou.pad(2), min.pad(2), sec.pad(2), milli];
+    for (var i = 0; i < tags.length; i++)
+      document.getElementById(tags[i]).firstChild.nodeValue = corr[i];
+  }
+
+  function initClock() {
+    updateClock();
+    intervalID = window.setInterval(updateClock, 1);
+  }
+
+  var intervalID; // Для хранения ID интервала обновления времени
+
+  // Функция для отображения/скрытия времени при нажатии на кнопку
+  function toggleClock() {
+    var timeDiv = document.getElementById("time");
+    var currentTime = timeDiv.innerText.trim();
+    if (currentTime === "") {
+      // Время не отображается, отображаем
+      initClock(); // Запускаем отображение времени
+    } else {
+      // Время уже отображается, скрываем
+      timeDiv.innerText = ""; // Очищаем содержимое времени
+      clearInterval(intervalID); // Останавливаем обновление времени
+    }
+  }
+
+  // Добавляем обработчик события для кнопки
+  document.getElementById("toggleButton").addEventListener("click", toggleClock);
+});

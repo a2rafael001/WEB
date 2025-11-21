@@ -1,0 +1,45 @@
+.lab{
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: rgb(230, 245, 253);
+}
+.inp{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+input{
+    border-radius: 5px;
+    padding: 5px;
+    background: rgb(208, 243, 236);
+}
+body{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 100px;
+    flex-direction: column;
+    gap: 20px;
+    background: rgb(208, 243, 236);
+}
+#form{
+    display:flex;
+    gap: 50px;
+    flex-direction: row;
+    background: rgb(78, 100, 112);
+    padding: 30px;
+    width: 400px;
+    border-radius: 10px;
+    border: 2px solid black;
+    justify-content: center;
+    align-items: center;
+}
+.but{
+    width: 150px;
+    height: 60px;
+    border-radius: 10px;
+    padding: 10px;
+    background: rgb(40, 55, 63);
+    color: rgb(230, 245, 253);
+}

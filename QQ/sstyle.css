@@ -1,0 +1,39 @@
+#button {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.buttons-container {
+  display: block; /* По умолчанию div блоки имеют display: block */
+}
+
+button {
+  display: block; /* Размещаем кнопки друг под другом */
+  margin-bottom: 5px; /* Добавим небольшой отступ между кнопками */
+}
+
+
+#button:hover {
+  background-color: #0056b3;
+}
+
+#time {
+  font-size: 18px;
+  margin-top: 10px;
+}
+/* Файл: styles.css */
+
+#time {
+  display: block;
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 0.5s ease-in-out;
+}
+
+#time.hidden {
+  max-height: 0;
+}

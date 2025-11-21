@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Погода</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <h2>Информация о погоде:</h2>
+  <div id="Info"></div>
+  <script>
+    //С использованием ajax
+    // $(document).ready(function() {
+    //   $.ajax({
+    //       url: "weather.php",
+    //       type: "GET",
+    //       success: function(response) {
+    //         let infoHTML = '<p>Температура: ' + response.temp + '</p>';
+    //         infoHTML += '<p>Влажность: ' + response.hum + '</p>';
+    //         infoHTML += '<p>Скорость ветра: ' + response.wspeed + '</p>';
+    //         $('#Info').html(infoHTML);
+    //       },
+    //       error: function(xhr, status, error) {
+    //         $('#Info').html('Ошибка при получении данных о погоде.');
+    //       }
+    //     });
+    // });
+
+
+
+    //На чистом JS
+    let request = new XMLHttpRequest();
+    request.open('GET', 'weather.php', true);
+    request.addEventListener('readystatechange', function () {
+      if ((request.readyState == 4) && (request.status == 200)) {
+        let response = JSON.parse(request.responseText);
+        let infoHTML = '<p>Температура: ' + response.temp + '</p>';
+        infoHTML += '<p>Влажность: ' + response.hum + '</p>';
+        infoHTML += '<p>Скорость ветра: ' + response.wspeed + '</p>';
+        let infoDiv = document.getElementById('Info');
+        infoDiv.innerHTML = infoHTML;
+      } else {
+        let infoDiv = document.getElementById('Info');
+        infoDiv.innerHTML = 'Ошибка при получении данных о погоде.';
+      }
+    });
+    request.send();
+  </script>
+</body>
+</html>

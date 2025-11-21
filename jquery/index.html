@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Задания JQuery</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  </head>
+  <body>
+    <h2>To-Do List</h2>
+    <ul id="taskList">
+      <li>
+        <input type="checkbox" class="ch" /> <span class="line"></span>
+        <span class="task">Заплатить за интернет</span>
+      </li>
+      <li>
+        <input type="checkbox" class="ch" /> <span class="line"></span>
+        <span class="task">Сходить в магазин за покупками</span>
+      </li>
+      <li>
+        <input type="checkbox" class="ch" /> <span class="line"></span>
+        <span class="task">Доделать все лабы</span>
+      </li>
+      <li>
+        <input type="checkbox" class="ch" /> <span class="line"></span>
+        <span class="task">Убраться в комнате(по возможности)</span>
+      </li>
+    </ul>
+    <input type="text" id="newTask" placeholder="Введите новую задачу" />
+    <button id="add">Добавить</button>
+
+    <div class="divBut">
+      <button class="button">
+        Нажми на меня, чтобы пролистать до 3-го задания
+      </button>
+    </div>
+
+    <div class="block">Нажми на меня</div>
+    <div class="divBut">
+      <button class="button-two">Вернуться обратно</button>
+    </div>
+  </body>
+  <script>
+    //task 1
+    $(document).ready(function () {
+      $("#add").click(function () {
+        let newTask = $("#newTask").val().trim();
+        if (newTask !== "") {
+          let listItem = $("<li>").append(
+            $("<input>").attr("type", "checkbox").addClass("ch"),
+            $("<span>").addClass("line"),
+            $("<span>").addClass("task").text(newTask)
+          );
+          $("#taskList").append(listItem);
+          $("#newTask").val("");
+        }
+      });
+      $(document).on("change", "#taskList .ch", function () {
+        let $task = $(this).closest("li").find(".task");
+        if ($(this).is(":checked")) {
+          $task.addClass("completed");
+        } else {
+          $task.removeClass("completed");
+        }
+      });
+    });
+    //task 2
+    $(document).ready(function () {
+      $(".button").click(function () {
+        $("html, body").animate(
+          {
+            scrollTop: $(".block").offset().top,
+          },
+          1000
+        );
+      });
+      $(".button-two").click(function () {
+        $("html, body").animate(
+          {
+            scrollTop: $("<h2>").offset().top,
+          },
+          1000
+        );
+      });
+    });
+    //task 3
+    $(document).ready(function () {
+      $(".block").click(function () {
+        $(this).animate(
+          {
+            left: "100%",
+            opacity: 0,
+            width: "5px",
+            height: "5px",
+            fontSize: "0px",
+          },
+          1500
+        );
+      });
+    });
+  </script>
+</html>

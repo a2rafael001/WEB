@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <form action="user.php" method="POST" id="form">
+      <div class="lab">
+        <label for="login">Логин:</label>
+        <label for="password">Пароль:</label>
+        <label for="email">Почта:</label>
+      </div>
+      <div class="inp">
+        <input type="text" id="login" name="login" required />
+        <input type="password" id="password" name="password" required />
+        <input type="email" id="email" name="email" required />
+      </div>
+      <button class="but" type="submit">Вход/Регистрация</button>
+    </form>
+    <div class="response" id="response"></div>
+  </body>
+  <script>
+    document.getElementById("form").addEventListener("submit", function (event) {
+        event.preventDefault();
+        let formData = new FormData(this);
+        fetch(this.getAttribute("action"), {
+          method: "POST",
+          body: formData,
+        }).then((response) => response.text()).then((data) => {
+            document.getElementById("response").innerHTML = data;
+          })
+          .catch((error) => {
+            console.error("Error:", error);
+          });
+      });
+  </script>
+</html>
